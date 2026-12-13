@@ -15,6 +15,11 @@ const detailText = {
   ],
 };
 function summary() {
+  $("routeSummary").textContent =
+    routeLabel() +
+    " / " +
+    (lang === "fr" ? "Observation civile · " : "Civilian observation · ") +
+    observedName();
   $("finalScore").textContent = fmt(total);
   $("details").replaceChildren(
     ...civilSystems.map((system, i) => {

@@ -70,7 +70,7 @@ function renderObservation() {
   if (!list.some((x) => x.code === observationCode))
     observationCode = list[0]?.code || "";
   select.value = observationCode;
-  $("launch").disabled = !list.length || running || finished;
+  updateLaunch();
   if (!list.length)
     select.add(new Option(lang === "fr" ? "Aucun résultat" : "No results", ""));
   select.disabled = !list.length || running || finished;
@@ -236,4 +236,35 @@ function renderObservationLive(t) {
     focusTopics[lang][i][focusTopic] +
     " — " +
     levels[phase];
+}
+
+function renderDestinations() {
+  const select = $("targetCountry"),
+    old = select.value;
+  const region = tr.en.regions[$("target").selectedIndex];
+  const choices = observationCountries
+    .filter(
+      (item) =>
+        item.region === region &&
+        item.code !== countryCodes[$("origin").selectedIndex],
+    )
+    .sort((a, b) => observationName(a).localeCompare(observationName(b), lang));
+  select.replaceChildren(
+    new Option(lang === "fr" ? "Choisir un pays…" : "Choose country…", ""),
+    ...choices.map((item) => new Option(observationName(item), item.code)),
+  );
+  if (choices.some((item) => item.code === old)) select.value = old;
+  updateLaunch();
+}
+function updateLaunch() {
+  $("launch").disabled =
+    running || finished || !observationCode || !$("targetCountry").value;
+}
+function followDestination() {
+  if (!$("targetCountry").value) return updateLaunch();
+  observationCode = $("targetCountry").value;
+  $("region").value = tr.en.regions[$("target").selectedIndex];
+  $("observeSearch").value = "";
+  renderObservation();
+  renderTopics();
 }

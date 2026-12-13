@@ -24,7 +24,8 @@ const tr = {
     index: "INDICE D’EFFONDREMENT",
     origin: "Pays de départ",
     category: "Catégorie fictive",
-    target: "Région cible",
+    target: "Continent cible",
+    targetCountry: "Pays cible",
     launch: "Autoriser le tir",
     end: "Simulation terminée",
     timeline: "Chronologie",
@@ -57,7 +58,8 @@ const tr = {
     index: "COLLAPSE INDEX",
     origin: "Country of origin",
     category: "Fictional category",
-    target: "Target region",
+    target: "Target continent",
+    targetCountry: "Target country",
     launch: "Authorize launch",
     end: "Simulation complete",
     timeline: "Timeline",
@@ -166,6 +168,7 @@ function translate() {
     el.replaceChildren(...arr.map((s, i) => new Option(s, i)));
     el.selectedIndex = Math.max(0, old);
   }
+  renderDestinations();
   renderLog();
   $("score").textContent = fmt(score);
   if (finished) summary();

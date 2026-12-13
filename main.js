@@ -11,6 +11,8 @@ document.addEventListener("fullscreenchange", () => {
     String(!!document.fullscreenElement),
   );
 });
+$("target").onchange = $("origin").onchange = renderDestinations;
+$("targetCountry").onchange = followDestination;
 $("focus").onchange = () => {
   focusTopic = 0;
   renderTopics();
@@ -55,7 +57,7 @@ $("play").onclick = () => {
   $("game").hidden = false;
 };
 $("launch").onclick = () => {
-  if (running || finished || !geo) return;
+  if (running || finished || !geo || $("launch").disabled) return;
   total =
     70 +
     ((Number($("origin").value) * 7919 +
@@ -64,6 +66,7 @@ $("launch").onclick = () => {
       1729) %
       3001) /
       100;
+  scenarioLinks = buildLinks();
   EventManager.reset();
   running = true;
   start = performance.now();
@@ -78,6 +81,7 @@ $("launch").onclick = () => {
 };
 $("reset").onclick = () => {
   $("result").hidden = true;
+  scenarioLinks = [];
   finished = false;
   running = false;
   score = 0;
@@ -91,6 +95,7 @@ $("reset").onclick = () => {
   document
     .querySelectorAll("#controls select,#launch")
     .forEach((e) => (e.disabled = false));
+  updateLaunch();
   renderLog();
   window.scrollTo(0, 0);
 };
@@ -98,6 +103,7 @@ $("launch").disabled = true;
 translate();
 geo = atlas;
 prepareObservationCountries();
+renderDestinations();
 renderTopics();
 renderLog();
 drawGlobe();

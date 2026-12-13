@@ -1,8 +1,8 @@
-# GAME OVER: HUMANITY · V3.0
+# GAME OVER: HUMANITY · V3.0.1
 
 Ouvrir index.html dans un navigateur moderne. Le jeu fonctionne localement. Les liens documentaires nécessitent Internet. Le mode cartographique imaginaire est également accessible depuis fiction.html.
 
-La partie dure 45 secondes. Les choix modifient le récit fictif. Les arcs colorés sur la mappemonde relient le pays observé aux légendes des crises civiles. Seule la carte imaginaire représente des trajectoires de conflit. Les indices ne prédisent ni victimes ni dommages réels.
+La partie dure 45 secondes. Les choix modifient le récit fictif. Choisir un continent puis un pays. Les arcs symboliques relient les pays indiqués dans le journal fictif. Ils ne représentent aucune trajectoire physique. Le pays observé suit le choix initial et reste modifiable séparément. Les indices ne prédisent ni victimes ni dommages réels.
 
 ## Développement
 

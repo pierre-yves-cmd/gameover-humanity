@@ -31,15 +31,37 @@ const fictionalModes = {
   ],
 };
 let incidentKey = "";
+
+// One immutable set of narrative links for rendering, live feed and debrief.
+let scenarioLinks = [];
+function buildLinks() {
+  const actors = incidentTimes.map((_, i) => countryCodes[actorIndex(i)]);
+  return incidentTimes.map(([begin, end], i) => ({
+    begin,
+    end,
+    from: actors[i],
+    to: i === 0 ? $("targetCountry").value : actors[i - 1],
+  }));
+}
+function countryName(code) {
+  const item = observationCountries.find((c) => c.code === code);
+  return item ? observationName(item) : code;
+}
 function incidentName(i) {
-  return (lang === "fr" ? fr : countries)[actorIndex(i)];
+  return countryName(scenarioLinks[i].from);
 }
 function incidentDestination(i) {
-  return i === 0
-    ? tr[lang].regions[Number($("target").value)]
-    : lang === "fr"
-      ? "Conséquences mondiales"
-      : "Global consequences";
+  return countryName(scenarioLinks[i].to);
+}
+function routeLabel() {
+  const from = countryCodes[$("origin").selectedIndex],
+    to = $("targetCountry").value;
+  return (
+    countryName(from) +
+    " → " +
+    (to ? countryName(to) + " · " : "") +
+    tr[lang].regions[$("target").selectedIndex]
+  );
 }
 function updateIncidents(t) {
   const list = incidentTimes

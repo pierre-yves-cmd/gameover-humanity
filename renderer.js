@@ -43,9 +43,28 @@ const layerColors = [
   "#c5b88a",
   "#b1a3cf",
 ];
-// Cinematic inset uses its own screen-space coordinates, never geographic strike locations.
-// Civilian observation beacon: geographically anchored, not a strike or damage estimate.
 
+const linkColors = ["#ffb04e", "#ff7869", "#dfacf9", "#91edb9"];
+function pin(country, color, label, side) {
+  const [x, y] = country.anchor;
+  ctx.save();
+  ctx.fillStyle = color;
+  ctx.strokeStyle = color;
+  ctx.lineWidth = 2;
+  ctx.beginPath();
+  ctx.arc(x, y, 6, 0, Math.PI * 2);
+  ctx.stroke();
+  ctx.fillRect(x - 2, y - 2, 4, 4);
+  ctx.font = "bold 19px monospace";
+  ctx.textAlign = "center";
+  ctx.lineWidth = 5;
+  ctx.strokeStyle = "#04111e";
+  const px = Math.max(55, Math.min(945, x)),
+    py = y < 38 ? y + 24 : y + side * 24;
+  ctx.strokeText(label, px, py);
+  ctx.fillText(label, px, py);
+  ctx.restore();
+}
 const AnimationManager = {
   render(t, quiet) {
     if (t >= 43) {
@@ -53,41 +72,48 @@ const AnimationManager = {
         lang === "fr" ? "SIGNAL INTERROMPU" : "SIGNAL LOST";
       return;
     }
-    if (!cachedObservationAnchor) return;
-    ctx.save();
-    ctx.globalAlpha = clamp01((43 - t) / 3);
-    for (const [i, e] of civilEvents.entries()) {
-      const age = t - e.at;
-      if (age < 0 || age >= 9) continue;
-      const color = layerColors[e.system],
-        [x, y] = cachedObservationAnchor;
-      const dest = [
-        x + (x > 500 ? -1 : 1) * (90 + (i % 3) * 47),
-        y + (y > 250 ? -1 : 1) * (37 + (i % 2) * 65),
-      ];
+    const links = running ? scenarioLinks : buildLinks();
+    links.forEach(({ from, to, begin, end }, i) => {
+      if ((!running && i !== 0) || t < begin || t > end + 4) return;
+      const a = countryPaths.find((p) => p.code === from),
+        b = countryPaths.find((p) => p.code === to);
+      if (!a) return;
+      const color = linkColors[i];
       ctx.save();
-      ctx.globalAlpha *= clamp01((9 - age) / 3);
-      if (!quiet)
-        ParticleSystem.trail(
-          ctx,
-          [x, y],
-          dest,
-          Math.min(1, age / 2),
-          color,
-          false,
-        );
-      ParticleSystem.pulse(ctx, [x, y], age % 4, color, quiet);
-      ctx.font = "bold 16px monospace";
-      ctx.textAlign = "center";
-      ctx.strokeStyle = "#04121d";
-      ctx.lineWidth = 4;
-      ctx.fillStyle = color;
-      const label = "0" + (i + 1) + " / " + civilSystems[e.system][lang];
-      ctx.strokeText(label, ...dest);
-      ctx.fillText(label, ...dest);
+      ctx.globalAlpha = clamp01((end + 4 - t) / 2);
+      if (b) {
+        const progress =
+          quiet || !running ? 1 : clamp01((t - begin) / (end - begin));
+        if (!running) {
+          ctx.setLineDash([6, 6]);
+          ctx.globalAlpha = 0.7;
+        }
+        ParticleSystem.trail(ctx, a.anchor, b.anchor, progress, color, quiet);
+        ctx.setLineDash([]);
+        if (running && t >= end)
+          ParticleSystem.pulse(ctx, b.anchor, t - end, color, quiet);
+        pin(b, color, to, 1);
+      }
+      pin(a, color, from, -1);
       ctx.restore();
+    });
+    if (running && cachedObservationAnchor) {
+      const event = civilEvents.filter((e) => e.at <= t).at(-1);
+      if (event && t - event.at < 2) {
+        ctx.save();
+        ctx.strokeStyle = layerColors[event.system];
+        ctx.lineWidth = 2;
+        ctx.beginPath();
+        ctx.arc(
+          ...cachedObservationAnchor,
+          quiet ? 12 : 9 + 9 * (t - event.at),
+          0,
+          7,
+        );
+        ctx.stroke();
+        ctx.restore();
+      }
     }
-    ctx.restore();
   },
 };
 function visualEffects(t) {
@@ -290,7 +316,7 @@ function renderMap(now, t) {
     if (!selected) {
       cachedObservationAnchor = null;
     }
-    if (selected && t < 43) {
+    if (selected && t < 43 && ($("targetCountry").value || running)) {
       ctx.save();
       ctx.fillStyle = running || finished ? "#73b9d414" : "#73b9d44d";
       ctx.strokeStyle = "#a9e3ff";
@@ -298,14 +324,20 @@ function renderMap(now, t) {
       ctx.fill(selected.outline, "evenodd");
       ctx.stroke(selected.outline);
       ctx.restore();
-      drawObservationMarker(selected);
+      cachedObservationAnchor = selected.anchor;
+      if (running && t > 18) drawObservationMarker(selected);
     }
     const label =
-      (lang === "fr" ? "Observation civile : " : "Civilian observation: ") +
-      observedName();
+      routeLabel() +
+      ($("targetCountry").value
+        ? "  |  " +
+          (lang === "fr" ? "Observation civile : " : "Civilian observation: ") +
+          observedName()
+        : "");
     if ($("geoSelection").textContent !== label)
       $("geoSelection").textContent = label;
   }
+  if (!running) AnimationManager.render(0, true);
   if (t > 0) {
     visualEffects(t);
     renderObservationLive(t);

@@ -283,3 +283,42 @@ progress::-webkit-progress-value {
     grid-row: 9;
   }
 }
+#controls label:nth-child(4),
+#controls label:nth-child(5) {
+  grid-column: auto;
+  min-width: 0;
+}
+#controls select {
+  max-width: 100%;
+}
+#routeSummary {
+  color: #ffb04e;
+  font-size: 17px;
+}
+#geoSelection {
+  max-width: 99%;
+  background: #030d16aa;
+}
+#launch:disabled {
+  cursor: not-allowed;
+}
+.incident:nth-child(1) b {
+  color: #ffb04e;
+}
+.incident:nth-child(2) b {
+  color: #ff7869;
+}
+.incident:nth-child(3) b {
+  color: #dfacf9;
+}
+.incident:nth-child(4) b {
+  color: #91edb9;
+}
+#game[data-phase="idle"] #controls label:nth-child(4),
+#game[data-phase="idle"] #controls label:nth-child(5) {
+  grid-column: auto;
+}
+@media(min-width:950px) and (max-height:780px){
+  #game[data-phase="idle"] #controls{gap:7px}
+  #controls select,#observeSearch{padding:7px}
+}
