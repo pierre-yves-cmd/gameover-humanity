@@ -1,0 +1,285 @@
+body {
+  background: #050d14;
+  color: #e5f4f4;
+  font:
+    14px "Courier New",
+    monospace;
+}
+main,
+header {
+  max-width: 1280px;
+  padding: 14px 3vw;
+}
+header {
+  border-bottom: 1px solid #203844;
+  letter-spacing: 1px;
+  color: #91cbcf;
+}
+button,
+select,
+#observeSearch {
+  background: #0b1c28;
+  border: 1px solid #30515e;
+  border-radius: 2px;
+  padding: 10px;
+}
+button:hover,
+a:hover {
+  color: white;
+  border-color: #82eddf;
+}
+#intro {
+  min-height: 80vh;
+  gap: 16px;
+  background:
+    linear-gradient(90deg, #08151f, transparent),
+    repeating-linear-gradient(0deg, #112c372e 0 1px, transparent 1px 38px),
+    repeating-linear-gradient(90deg, #112c372e 0 1px, transparent 1px 38px);
+  border: 1px solid #1d3844;
+}
+#intro #globe {
+  position: absolute;
+  width: 55%;
+  height: auto;
+  right: -1%;
+  top: 50%;
+  transform: translateY(-50%);
+  pointer-events: none;
+}
+#intro h1 {
+  font:
+    1000 clamp(40px, 6.6vw, 92px)/0.93 Arial,
+    sans-serif;
+  letter-spacing: -0.065em;
+}
+#intro h1 span,
+.dot,
+#intro h2 {
+  color: #ff805c;
+}
+#intro h2,
+#intro p {
+  margin: 0;
+}
+#intro p,
+#intro small {
+  max-width: 46%;
+  line-height: 1.55;
+}
+#intro small:first-child {
+  color: #7eeade;
+  letter-spacing: 2px;
+}
+#intro #play,
+#reset {
+  background: #83ece0;
+  border: 0;
+  text-transform: uppercase;
+  letter-spacing: 2px;
+}
+#play:after {
+  content: "   ▶";
+}
+#intro #referenceOpen {
+  background: transparent;
+  color: #abcdd3;
+}
+#intro #fictionLink {
+  padding: 0 !important;
+}
+#result {
+  max-width: 800px;
+  margin: auto;
+  padding: 24px;
+  line-height: 1.5;
+}
+#result[hidden],
+#game[data-phase="idle"] :is(#log, #systems, #cascadeTitle, #phase),
+#visualLegend,
+#game[data-phase="running"] #visualLegend {
+  display: none;
+}
+#result h2:last-of-type {
+  margin-top: 24px;
+  color: #ff916a;
+}
+#game {
+  gap: 6px;
+}
+#map {
+  width: 100%;
+  align-self: center;
+}
+#mapTag,
+#geoSelection {
+  background: transparent;
+  top: auto;
+  bottom: 5px;
+  max-width: 95%;
+  text-shadow: 1px 1px black;
+}
+#mapTag {
+  display: none;
+}
+#score {
+  font-size: 32px;
+}
+#status {
+  padding: 0;
+}
+#controls {
+  margin: 0;
+  gap: 10px;
+  background: #0b1821;
+  align-content: start;
+}
+#controls label {
+  font-size: 12px;
+  min-width: 100px;
+  align-content: start;
+}
+#controls h3 {
+  color: #78ddd5;
+}
+#controls #launch {
+  width: 100%;
+  background: #c44730;
+  font-weight: bold;
+}
+#systems {
+  gap: 5px;
+}
+#log {
+  grid-column: 1/-1;
+}
+#game[data-phase="running"] #incidentFeed {
+  grid-template-columns: repeat(2, 1fr);
+}
+#game[data-phase="running"] #map {
+  max-height: none;
+  width: min(100%, 96dvh);
+  justify-self: center;
+}
+#game[data-phase="running"] #systems {
+  grid-template-columns: repeat(6, 1fr);
+}
+#game[data-phase="running"] #phase {
+  color: #ff956c;
+}
+#notice {
+  line-height: 1.5;
+}
+@media (min-width: 950px) {
+  #game[data-phase="idle"] {
+    grid-template-columns: 1fr 370px;
+    gap: 10px;
+  }
+  #game[data-phase="idle"] #controls {
+    grid-column: 2;
+    grid-row: 1/6;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+  }
+  #controls
+    :is(h3, label:nth-child(4), #focusPreview, #focusReference, #launch) {
+    grid-column: 1/-1;
+  }
+  #game[data-phase="idle"]
+    :is(#map, #status, progress, #mapNotice, #mapCredit, #notice) {
+    grid-column: 1;
+  }
+  #game[data-phase="idle"] #notice {
+    grid-column: 1/-1;
+  }
+}
+@media (max-width: 850px) {
+  #intro #globe {
+    position: relative;
+    grid-row: 2;
+    transform: none;
+    width: min(68vw, 300px);
+    justify-self: center;
+  }
+  #intro {
+    justify-items: center;
+    text-align: center;
+    gap: 11px;
+  }
+  #intro p,
+  #intro small {
+    max-width: 100%;
+  }
+  #game[data-phase="running"] #systems {
+    grid-template-columns: repeat(3, 1fr);
+  }
+  #game[data-phase="running"] #incidentFeed {
+    grid-template-columns: 1fr;
+  }
+}
+@media (max-height: 480px) and (orientation: landscape) {
+  #game[data-phase="running"] #map {
+    width: 100%;
+    max-height: 62dvh;
+  }
+  #game[data-phase="running"] #incidentFeed {
+    grid-column: 1/-1;
+    grid-template-columns: 1fr 1fr;
+  }
+}
+progress {
+  appearance: none;
+  height: 5px;
+  border: 0;
+  background: #1a3540;
+}
+progress::-webkit-progress-bar {
+  background: #1a3540;
+}
+progress::-webkit-progress-value {
+  background: #f97959;
+}
+@media (max-width: 650px) {
+  #controls label:nth-child(4) {
+    grid-column: 1/-1;
+  }
+}
+@media (max-height: 480px) and (orientation: landscape) {
+  body:has(#game[data-phase="running"]) :is(header, main) {
+    padding: 3px 8px;
+  }
+  header button {
+    min-height: 30px;
+    padding: 4px;
+  }
+  #game[data-phase="running"] #score {
+    font-size: 21px;
+  }
+  #game[data-phase="running"] #status {
+    padding: 0;
+  }
+  #game[data-phase="running"] #map {
+    width: min(100%, 126dvh);
+    grid-row: 3/9;
+    align-self: start;
+  }
+  #game[data-phase="running"]
+    :is(
+      #phaseTrack,
+      #observationLive,
+      #cascadeTitle,
+      #systems,
+      #cascadeEvent,
+      #liveEvent
+    ) {
+    grid-column: 2;
+  }
+  #game[data-phase="running"] #systems {
+    grid-template-columns: repeat(2, 1fr);
+  }
+  #game[data-phase="running"] .system {
+    padding: 2px;
+  }
+  #game[data-phase="running"] #incidentFeed {
+    grid-row: 9;
+  }
+}
