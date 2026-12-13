@@ -104,29 +104,55 @@ function summary() {
     makeReferenceLink(ref),
   );
   $("history").append(refNote);
+
   const heading = document.createElement("h3");
   heading.textContent =
+    lang === "fr" ? "Journal des décisions fictives" : "Fictional decision log";
+  const note = document.createElement("p");
+  note.textContent =
     lang === "fr"
-      ? "Journal des tirs fictifs — scénario non prédictif"
-      : "Fictional launch log — non-predictive scenario";
-  $("history").append(
-    heading,
-    ...incidentTimes.map(([a, b], i) => {
-      const line = document.createElement("div");
-      line.textContent =
-        "T+ " +
-        a +
-        "–" +
-        b +
-        "s · " +
-        incidentName(i) +
-        " → " +
-        incidentDestination(i) +
-        " · " +
-        fictionalModes[lang][i];
-      return line;
-    }),
-  );
+      ? "Les textes cités décrivent des possibilités et des obligations. Le déroulement, les délais et l’indice sont inventés. Le surlignage indique les pays du réseau représentés, sans présumer leur participation."
+      : "Sources describe options and obligations. Timing, decisions and the index are fictional. Shading shows the countries represented in a network without assuming participation.";
+  $("history").append(heading, note);
+  for (const e of scenarioLinks) {
+    const row = document.createElement("div"),
+      title = document.createElement("strong");
+    row.append(title);
+    $("history").append(row);
+    title.textContent = "T+ " + e.begin + "–" + e.end + " s · ";
+    if (e.kind === "initial") {
+      title.textContent += routeLabel();
+      row.append(
+        document.createElement("br"),
+        lang === "fr"
+          ? "Hypothèse choisie par le joueur."
+          : "Premise chosen by the player.",
+      );
+      continue;
+    }
+    const rule = rules[e.kind],
+      [source, action, detail] = rule[lang];
+    title.textContent += source + " · " + action;
+    const desc = document.createElement("p");
+    desc.textContent =
+      countryName(e.focus) +
+      " — " +
+      (e.kind === "aid" ? contextText(e) + ". " : "") +
+      detail;
+    row.append(desc);
+    rule.sources.forEach((url, i) => {
+      const link = document.createElement("a");
+      link.href = url;
+      link.target = "_blank";
+      link.rel = "noopener noreferrer";
+      link.textContent = i
+        ? lang === "fr"
+          ? " · Pays membres"
+          : " · Members"
+        : source;
+      row.append(link);
+    });
+  }
   const country = document.createElement("a");
   country.href =
     "https://data.worldbank.org/country/" + observationCode.toLowerCase();
@@ -134,23 +160,9 @@ function summary() {
   country.textContent =
     observedName() + " / " + observationCode + " · World Bank";
   $("history").append(country);
-  const glossary = document.createElement("section"),
-    gh = document.createElement("h3"),
-    gp = document.createElement("p"),
-    link = document.createElement("button");
-  gh.textContent =
-    lang === "fr"
-      ? "Repères documentaires : matériels réels"
-      : "Reference notes: real equipment";
-  gp.textContent =
-    lang === "fr"
-      ? "Le B-52H est un bombardier américain et le Rafale est un avion de combat français. Ces exemples documentaires ne sont pas attribués aux tirs du scénario."
-      : "The B-52H is a US bomber and the Rafale is a French combat aircraft. These reference examples are not assigned to scenario launches.";
+  const link = document.createElement("button");
   link.textContent =
     lang === "fr" ? "Ouvrir les repères documentaires" : "Open reference notes";
-  link.onclick = () => {
-    $("reference").showModal();
-  };
-  glossary.append(gh, gp, link);
-  $("history").append(glossary);
+  link.onclick = () => $("reference").showModal();
+  $("history").append(link);
 }

@@ -58,14 +58,8 @@ $("play").onclick = () => {
 };
 $("launch").onclick = () => {
   if (running || finished || !geo || $("launch").disabled) return;
-  total =
-    70 +
-    ((Number($("origin").value) * 7919 +
-      Number($("target").value) * 3571 +
-      $("category").selectedIndex * 1237 +
-      1729) %
-      3001) /
-      100;
+  // Narrative ceilings only. No country-specific damage or risk estimate.
+  total = [75, 85, 95][$("category").selectedIndex];
   scenarioLinks = buildLinks();
   EventManager.reset();
   running = true;

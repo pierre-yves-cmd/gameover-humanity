@@ -75,6 +75,10 @@ const AnimationManager = {
     const links = running ? scenarioLinks : buildLinks();
     links.forEach(({ from, to, begin, end }, i) => {
       if ((!running && i !== 0) || t < begin || t > end + 4) return;
+      if (i > 0) {
+        if (t <= end) renderCooperation(ctx, links[i], t, quiet);
+        return;
+      }
       const a = countryPaths.find((p) => p.code === from),
         b = countryPaths.find((p) => p.code === to);
       if (!a) return;

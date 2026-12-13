@@ -1,8 +1,8 @@
-# GAME OVER: HUMANITY · V3.0.1
+# GAME OVER: HUMANITY · V3.1
 
 Ouvrir index.html dans un navigateur moderne. Le jeu fonctionne localement. Les liens documentaires nécessitent Internet. Le mode cartographique imaginaire est également accessible depuis fiction.html.
 
-La partie dure 45 secondes. Les choix modifient le récit fictif. Choisir un continent puis un pays. Les arcs symboliques relient les pays indiqués dans le journal fictif. Ils ne représentent aucune trajectoire physique. Le pays observé suit le choix initial et reste modifiable séparément. Les indices ne prédisent ni victimes ni dommages réels.
+La partie dure 45 secondes. Les choix modifient le récit fictif. Choisir un continent puis un pays. Seul le premier événement trace un arc symbolique. Les consultations et les demandes de secours colorent les réseaux concernés. Le pays observé suit le choix initial et reste modifiable séparément. Les indices ne prédisent ni victimes ni dommages réels.
 
 ## Développement
 
@@ -13,3 +13,9 @@ atlas.js contient les polygones simplifiés de [Natural Earth, Admin 0 – Count
 ## Tests
 
 Depuis la racine, lancer `python -m http.server 8000`, puis `python tests/smoke.py` dans un second terminal avec Playwright Python et Chromium installé dans /usr/bin/chromium. Le test utilise une horloge accélérée et quatre dimensions de fenêtre.
+
+## Coopération internationale
+
+Les règles et les sources sont regroupées dans `cooperation.js`. Les listes sont statiques et partielles. Le scénario sélectionne une voie de consultation parmi celles documentées pour le pays touché. Les cas couverts sont l’OTAN (article 4), une sélection de pays de l’OTSC (article 2, participation de l’Arménie non supposée) et le traité Japon–États-Unis (article IV, pour une crise au Japon impliquant un pays tiers). Dans les autres cas, le récit explore la médiation (article 33 de la Charte des Nations unies). Cette sélection ne permet pas de déduire qu’il n’existe aucun autre accord.
+
+Tous les récits incluent un examen possible par le Conseil de sécurité (article 34) et une demande de protection civile européenne ouverte aux pays sinistrés du monde entier. Les couleurs signalent le périmètre représenté des accords et du mécanisme, sans engagement effectif des pays affichés. Les délais et la progression des crises sont narratifs. Les plafonds de 75, 85 et 95 % correspondent aux catégories A, B et C et ne dépendent pas de la géographie.

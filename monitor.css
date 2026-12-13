@@ -318,7 +318,40 @@ progress::-webkit-progress-value {
 #game[data-phase="idle"] #controls label:nth-child(5) {
   grid-column: auto;
 }
-@media(min-width:950px) and (max-height:780px){
-  #game[data-phase="idle"] #controls{gap:7px}
-  #controls select,#observeSearch{padding:7px}
+@media (min-width: 950px) and (max-height: 780px) {
+  #game[data-phase="idle"] #controls {
+    gap: 7px;
+  }
+  #controls select,
+  #observeSearch {
+    padding: 7px;
+  }
+}
+#context {
+  display: none;
+}
+#game[data-phase="running"] #context:not(:empty) {
+  display: block;
+  grid-column: 1/-1;
+  color: #d9e7f2;
+  background: #142338;
+  line-height: 1.35;
+  border-left: 3px solid #b3baff;
+  padding: 7px 10px;
+  font: 13px/1.35 system-ui;
+}
+#incidentFeed .incident span {
+  flex-shrink: 1;
+}
+#incidentFeed .incident:nth-child(2) b,
+#incidentFeed .incident:nth-child(3) b {
+  color: #b3baff;
+}
+#history > div {
+  margin: 8px 0;
+}
+@media (max-width: 650px) {
+  #game[data-phase="running"] #context:not(:empty) {
+    font-size: 11px;
+  }
 }
