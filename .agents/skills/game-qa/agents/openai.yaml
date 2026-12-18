@@ -1,0 +1,3 @@
+interface:
+  display_name: "Game Qa"
+  short_description: "Tests Playwright et régressions de simulation"

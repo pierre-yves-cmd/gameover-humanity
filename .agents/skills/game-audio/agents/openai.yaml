@@ -1,0 +1,3 @@
+interface:
+  display_name: "Game Audio"
+  short_description: "Synthèse Web Audio et retours sonores"
