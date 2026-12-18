@@ -1,0 +1,334 @@
+#volume {
+  width: 75px;
+  accent-color: #83ece0;
+}
+#intro #arcStart,
+#report #again {
+  background: #83ece0;
+  color: #061722;
+  font-weight: bold;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  border: none;
+  padding: 15px 24px;
+}
+#intro #play {
+  background: #112833;
+  color: #c5e1e6;
+  font-size: 12px;
+  letter-spacing: 1px;
+}
+#intro #best,
+#case {
+  color: #8edcd6;
+  letter-spacing: 1px;
+}
+#arc:not([hidden]) {
+  display: grid;
+  max-width: 1160px;
+  margin: auto;
+  height: calc(100dvh - 106px);
+  gap: 10px;
+  grid-template-columns: 1.65fr 1fr;
+  grid-template-rows: auto minmax(0, 1fr) auto auto auto;
+  grid-template-areas: "dash dash" "map tiles" "alert tiles" "power power" "choices choices";
+  font: 16px system-ui;
+}
+#arc button {
+  font: inherit;
+  border-radius: 6px;
+  touch-action: manipulation;
+}
+#arc button:active {
+  transform: translateY(1px);
+}
+#dash,
+#resource,
+#alert {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+#dash {
+  grid-area: dash;
+  color: #83ece0;
+  font: bold 16px monospace;
+}
+#remaining,
+#totalPoints {
+  font: bold clamp(28px, 4vw, 54px) monospace;
+  color: white;
+  letter-spacing: -0.05em;
+}
+#field {
+  grid-area: map;
+  min-height: 0;
+  background: radial-gradient(#123544, #06121d);
+  border: 1px solid #26424d;
+  overflow: hidden;
+  border-radius: 8px;
+}
+#network {
+  object-fit: contain;
+}
+#alert {
+  grid-area: alert;
+  background: #301e20;
+  color: #ffaf87;
+  border-left: 4px solid coral;
+  padding: 14px;
+}
+#eta {
+  font: bold 20px monospace;
+  white-space: nowrap;
+}
+#tiles {
+  grid-area: tiles;
+  display: grid;
+  grid-template-rows: repeat(6, 1fr);
+  gap: 6px;
+  min-height: 0;
+}
+#tiles button {
+  position: relative;
+  text-align: left;
+  overflow: hidden;
+  padding: 0 12px;
+  color: #c6dde5;
+  min-height: 0;
+}
+#tiles button[aria-pressed="true"] {
+  border-color: #84f7dc;
+  background: #113b40;
+  box-shadow: inset 4px 0 #83ece0;
+}
+#tiles strong {
+  float: right;
+  font-family: monospace;
+}
+#tiles i {
+  position: absolute;
+  height: 4px;
+  background: var(--ink);
+  bottom: 0;
+  left: 0;
+}
+#tiles .incoming {
+  color: #ffb18e;
+}
+#resource {
+  grid-area: power;
+  font: bold 15px monospace;
+  color: #8eeee0;
+}
+#charge {
+  flex: 1;
+  min-width: 30px;
+}
+#charge::-webkit-meter-optimum-value {
+  background: #83ece0;
+}
+#receipt {
+  color: #ffd2a1;
+  text-align: right;
+}
+#choices {
+  grid-area: choices;
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 8px;
+}
+#choices button {
+  color: #a7f8e9;
+  font-weight: bold;
+  background: #103139;
+}
+#choices small {
+  display: block;
+  color: #bfd0d9;
+  font-weight: 400;
+  margin-top: 3px;
+}
+#report {
+  width: min(94vw, 540px);
+  text-align: center;
+  padding: 24px;
+  border: 1px solid #497989;
+  border-radius: 12px;
+}
+#report::backdrop {
+  background: #020a10e8;
+}
+#report h2 {
+  margin: 12px 0;
+}
+#report button {
+  margin: 4px;
+}
+#report #again {
+  width: 96%;
+}
+#outcome,
+#review {
+  line-height: 1.55;
+  margin: 10px 0;
+}
+#review {
+  color: #a6c6d5;
+  font-size: 14px;
+}
+#totalPoints {
+  color: #83ece0;
+}
+@media (max-width: 850px) and (orientation: portrait) {
+  #arc:not([hidden]) {
+    grid-template-columns: 1fr;
+    grid-template-areas: "dash" "map" "alert" "tiles" "power" "choices";
+    grid-template-rows: auto minmax(0, 1fr) auto auto auto auto;
+    gap: 7px;
+    font-size: 14px;
+  }
+  #tiles {
+    grid-template-columns: 1fr 1fr;
+    grid-template-rows: repeat(3, minmax(48px, 8dvh));
+  }
+  #tiles button {
+    padding: 0 6px;
+    font-size: 13px;
+  }
+  #tiles strong {
+    float: none;
+    display: block;
+  }
+  #alert {
+    padding: 8px;
+  }
+  #choices button {
+    padding: 8px 2px;
+    font-size: 13px;
+  }
+  #choices small {
+    font-size: 11px;
+  }
+  #mission,
+  #points,
+  #resource {
+    font-size: 12px;
+  }
+  #volume {
+    width: 48px;
+  }
+}
+@media (max-height: 550px) {
+  body:has(#arc:not([hidden])) header {
+    display: none;
+  }
+  body:has(#arc:not([hidden])) main {
+    padding: 4px 8px;
+  }
+  #arc:not([hidden]) {
+    height: calc(100dvh - 8px);
+    gap: 4px;
+    font-size: 13px;
+    grid-template-columns: 1fr 1fr;
+    grid-template-areas: "dash dash" "map tiles" "alert alert" "power power" "choices choices";
+    grid-template-rows: auto minmax(0, 1fr) auto auto auto;
+  }
+  #tiles {
+    grid-template-columns: 1fr 1fr;
+    grid-template-rows: repeat(3, 1fr);
+    gap: 3px;
+  }
+  #tiles button,
+  #arc button,
+  #alert {
+    padding: 5px;
+  }
+  #tiles strong {
+    float: none;
+    display: block;
+  }
+  #resource,
+  #eta {
+    font-size: 12px;
+  }
+  #remaining {
+    font-size: 22px;
+  }
+}
+@media (prefers-reduced-motion: no-preference) {
+  #report[open] {
+    animation: appear 0.18s ease-out;
+  }
+  #tiles i {
+    transition: width 0.12s;
+  }
+}
+#network {
+  cursor: crosshair;
+}
+#power {
+  white-space: nowrap;
+}
+#resource {
+  min-height: 1.5em;
+}
+#field {
+  position: relative;
+}
+#field::before,
+#field::after {
+  position: absolute;
+  font: bold 11px monospace;
+  letter-spacing: 1px;
+  color: #88b9c9;
+  pointer-events: none;
+}
+#field::before {
+  content: attr(data-sector);
+  top: 7px;
+  left: 10px;
+}
+#field::after {
+  content: attr(data-count);
+  bottom: 7px;
+  right: 10px;
+}
+#alert[data-safe="true"] {
+  background: #102b32;
+  color: #9cf4db;
+  border-color: #72e8c1;
+}
+@media (max-height: 550px) {
+  body:has(#arc:not([hidden])) header {
+    display: flex;
+    padding: 2px 8px;
+  }
+  body:has(#arc:not([hidden])) header button {
+    padding: 3px;
+    min-height: 28px;
+    font-size: 14px;
+  }
+  #arc:not([hidden]) {
+    height: calc(100dvh - 48px);
+  }
+  #field::before,
+  #field::after {
+    font-size: 9px;
+  }
+}
+@media (max-width: 500px) {
+  #receipt {
+    max-width: 51%;
+  }
+  #resource {
+    min-height: 30px;
+  }
+  #intro #arcStart {
+    padding: 12px;
+  }
+  #alert {
+    min-height: 55px;
+  }
+}

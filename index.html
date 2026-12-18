@@ -10,13 +10,21 @@
     rel="stylesheet"
     href="monitor.css?v=310"
   />
+  <link rel="stylesheet" href="arcade.css" />
   <header>
-    <strong>GH / WORLD MONITOR <span id="version">V3.1</span></strong>
+    <strong>GH / WORLD MONITOR <span id="version">V4.0</span></strong>
     <div>
       <button id="fullscreen" aria-label="Plein écran" title="Plein écran">
         ⛶</button
       ><button id="lang">EN</button>
-      <button id="mute" aria-label="Audio" aria-pressed="false">♫</button>
+      <input
+        id="volume"
+        type="range"
+        min="0"
+        max="100"
+        value="65"
+        aria-label="Volume"
+      /><button id="mute" aria-label="Audio" aria-pressed="false">♫</button>
     </div>
   </header>
   <main>
@@ -27,6 +35,9 @@
       <h1>GAME OVER:<br /><span>HUMANITY</span></h1>
       <h2>Nobody wins.</h2>
       <p data-k="intro"></p>
+      <button id="arcStart"></button>
+      <small id="best"></small>
+      <button id="daily" hidden></button>
       <button id="play" data-k="play"></button
       ><button id="referenceOpen"></button
       ><a
@@ -36,6 +47,41 @@
       ></a
       ><canvas id="globe" width="700" height="700" aria-hidden="true"></canvas
       ><small data-k="disclaimer"></small>
+    </section>
+    <section id="arc" hidden>
+      <div id="dash">
+        <b id="mission"></b><strong id="remaining"></strong
+        ><span id="points"></span><button id="pause"></button>
+      </div>
+      <div id="field">
+        <canvas
+          id="network"
+          width="1000"
+          height="500"
+          aria-hidden="true"
+        ></canvas>
+      </div>
+      <div id="alert">
+        <b id="warning" role="status"></b><strong id="eta"></strong>
+      </div>
+      <div id="tiles"></div>
+      <div id="resource">
+        <b id="power"></b
+        ><meter id="charge" max="1000" aria-labelledby="power"></meter
+        ><span id="receipt" role="status"></span>
+      </div>
+      <div id="choices">
+        <button id="repair"></button><button id="shield"></button
+        ><button id="aid"></button>
+      </div>
+      <dialog id="report" aria-labelledby="verdict">
+        <small id="case"></small>
+        <h2 id="verdict"></h2>
+        <div id="outcome"></div>
+        <button id="again"></button><button id="fresh"></button
+        ><button id="exitArc"></button>
+        <div id="review"></div>
+      </dialog>
     </section>
     <section id="game" hidden>
       <div id="status">
@@ -143,4 +189,6 @@
   <script src="ui.js?v=310"></script>
   <script src="globe.js?v=310"></script>
   <script src="main.js?v=310"></script>
+  <script src="resilience.js"></script>
+  <script src="arcade.js"></script>
 </html>

@@ -17,8 +17,8 @@ let lang =
 const tr = {
   fr: {
     intro:
-      "Une décision. Quarante-cinq secondes de conséquences. Aucun gagnant.",
-    play: "Jouer",
+      "Gardez au moins 4 services sur 6 actifs à la fin des 45 secondes.",
+    play: "Expérience originale",
     disclaimer:
       "Expérience de fiction : indice narratif, non scientifique. Les événements ne prédisent aucune réaction réelle. Des années sont condensées en 45 secondes.",
     index: "INDICE D’EFFONDREMENT",
@@ -51,8 +51,8 @@ const tr = {
     ],
   },
   en: {
-    intro: "One decision. Forty-five seconds of consequences. Nobody wins.",
-    play: "Play",
+    intro: "Keep at least 4 of 6 services online at the end of 45 seconds.",
+    play: "Original experience",
     disclaimer:
       "Fictional experience: narrative index, not scientific. Events do not predict real responses. Years are compressed into 45 seconds.",
     index: "COLLAPSE INDEX",
