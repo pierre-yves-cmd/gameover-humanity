@@ -22,9 +22,9 @@ function trial(seed, policy) {
       if (g.energy >= 800 || g.tick > 430) g.act("repair", g.weakest()[0]);
     }
     g.step();
-    sum += g.health.reduce((a, b) => a + b);
+    sum += Math.round(g.health.reduce((a, b) => a + b) * 400);
   }
-  assert.equal(g.parts()[0], Math.round((sum * 5000) / 270000));
+  assert.equal(g.parts()[0], Math.round((sum * 5000) / (270000 * 400)));
   assert(!g.act("shield", 1));
   assert.equal(g.log.length, 9);
   assert(g.health.every((v) => v >= 0 && v <= 100));

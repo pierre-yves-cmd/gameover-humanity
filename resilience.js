@@ -34,19 +34,19 @@ function resilience(seed) {
     weakest,
   };
   let area = 0;
-  function mean() {
-    return health.reduce((a, b) => a + b) / 600;
+  function units() {
+    return health.reduce((sum, h) => sum + Math.round(h * 400), 0);
   }
   function parts() {
     return [
-      (5000 * area) / 450,
-      3000 * mean(),
+      (5000 * area) / (450 * 240000),
+      (3000 * units()) / 240000,
       (1500 * state.saved) / 9,
       (500 * health.filter((h) => h > 0).length) / 6,
     ].map(Math.round);
   }
   function hurt(i, amount) {
-    health[i] = Math.max(0, health[i] - amount);
+    health[i] = Math.max(0, Math.round((health[i] - amount) * 400) / 400);
   }
   function step() {
     if (state.tick >= 450) return;
@@ -65,7 +65,7 @@ function resilience(seed) {
       else if (shields[e.target] < t) hurt(e.target, 18);
       state.log.push({ ...e, safe, protectedNow });
     }
-    area += mean();
+    area += units();
   }
   function weakest() {
     return health
