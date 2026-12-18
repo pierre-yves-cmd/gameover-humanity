@@ -48,7 +48,7 @@ $("lang").onclick = () => {
 $("mute").onclick = () => {
   muted = !muted;
   $("mute").setAttribute("aria-pressed", String(muted));
-  if (master) master.gain.value = muted ? 0 : 0.7;
+  if (master) master.gain.value = muted ? 0 : Number($("volume").value) / 100;
   $("mute").textContent = muted ? "♪ ×" : "♫";
   if (gain) gain.gain.value = muted ? 0 : 0.03;
 };

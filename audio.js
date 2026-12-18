@@ -44,7 +44,7 @@ function sound() {
     osc.frequency.value = 55;
     gain.gain.value = muted ? 0 : 0.04;
     master = audio.createGain();
-    master.gain.value = muted ? 0 : 0.7;
+    master.gain.value = muted ? 0 : Number($("volume").value) / 100;
     master.connect(audio.destination);
     osc.connect(gain).connect(master);
     osc.start();
